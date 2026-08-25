@@ -13,7 +13,8 @@ if [ "$VERSION" != "$LATEST" ]; then
   exit 1
 fi
 
-OUT="../kozosync-${VERSION}.xpi"
+mkdir -p dist
+OUT="dist/kozosync-${VERSION}.xpi"
 rm -f "$OUT"
 
 zip -q -r -FS "$OUT" \
@@ -21,8 +22,8 @@ zip -q -r -FS "$OUT" \
   src icons \
   -x '*.DS_Store'
 
-# Convenience copy at a stable path for local installs.
-cp "$OUT" "../kozosync.xpi"
+# Stable filename, so release links and local installs do not chase the version.
+cp "$OUT" "dist/kozosync.xpi"
 
 # Zotero polls updates.json (see update_url in the manifest) to offer auto-updates.
 # It must name the version being released, or installed copies never see it.
@@ -43,4 +44,4 @@ print(json.dumps({
 }, indent=2))
 PY
 
-echo "built kozosync-${VERSION}.xpi ($(du -h "$OUT" | cut -f1))"
+echo "built $OUT ($(du -h "$OUT" | cut -f1))"

@@ -1,0 +1,12 @@
+.DS_Store
+
+# Build output. Releases are uploaded as assets, never committed.
+dist/
+*.xpi
+
+# Local highlight samples pulled from WebDAV -- personal reading data, not code.
+*.sdr.json
+!test/fixtures/*.sdr.json
+
+# Never commit credentials.
+.env

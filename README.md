@@ -7,7 +7,7 @@
 **Sync your KOReader highlights into Zotero as native annotations.**
 
 [![Zotero 7+](https://img.shields.io/badge/Zotero-7.0%2B-CC2936)](https://www.zotero.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/aknahin/kozosync?include_prereleases)](https://github.com/aknahin/kozosync/releases)
 [![Changelog](https://img.shields.io/badge/changelog-keep%20a%20changelog-orange)](CHANGELOG.md)
 
@@ -129,13 +129,16 @@ gh release download --repo aknahin/kozosync --pattern 'kozosync.xpi'
 
 ### 2. Install it in Zotero
 
-1. Open Zotero and go to **Tools → Add-ons**.
-2. Click the **⚙ gear icon → Install Add-on From File…**
-3. Select the `kozosync.xpi` you just downloaded.
+**Tools → Plugins → ⚙ → Install Plugin From File…**
+
+1. Open Zotero and go to **Tools → Plugins**.
+2. Click the **⚙ gear icon** in the top right, then **Install Plugin From File…**
+3. Select the `kozosync.xpi` you downloaded. Make sure the file picker is showing
+   `.xpi` files — it filters to them by default.
 4. **Restart Zotero.**
 
-**Requires Zotero 7 or newer.** After restarting you should see **KoZoSync** under both
-**Tools** and **Settings**.
+**Requires Zotero 7 or newer.** After restarting you should see **KoZoSync** in
+**Settings** and a **KoZoSync** entry under **Tools**.
 
 Once installed, Zotero checks for new versions automatically, so you only do this once.
 
@@ -150,7 +153,9 @@ read until sidecars are landing on the server.
 
 ## Set up
 
-**Settings → KoZoSync**
+**Zotero → Settings → KoZoSync**
+
+Fill in the **Server** section, then press **Test connection**:
 
 | Field | Example |
 |---|---|
@@ -166,7 +171,12 @@ Two things that commonly trip people up:
 - Koofr's WebDAV URL **already includes your account root**. The folder path is
   relative to it — `Kindle/Highlights/`, not `Koofr/Kindle/Highlights/`.
 
-Then press **Test connection**. It reports how many sidecar files it can see.
+**Test connection** reports how many sidecar files it can see. If it finds zero, the
+folder path is usually the culprit — see the second note above.
+
+Below that, **When to sync** controls the automatic modes. All of them are optional:
+**Sync entire library** (Tools menu) and the right-click command on an item always work
+regardless of what you set here.
 
 ### Where your password is stored
 
@@ -223,7 +233,7 @@ Three lookups are tried in order:
 If two different items match, KoZoSync **reports it and writes nothing**. It never picks
 one for you.
 
-The full derivation, with the measurements behind it, is in [`MATCHING.md`](../MATCHING.md).
+The full derivation, with the measurements behind it, is in [`MATCHING.md`](MATCHING.md).
 
 ---
 
@@ -261,11 +271,11 @@ Annotations KoZoSync creates are tagged `kozosync`, so you can find or bulk-remo
 ## Development
 
 ```bash
-node kozosync/test/run.js                  # unit tests, no dependencies
-node kozosync/test/integration-library.js  # runs the matcher against your real library
-./kozosync/build.sh                        # produces kozosync-<version>.xpi + updates.json
-./kozosync/bump.sh                         # patch bump + a new CHANGELOG section
-./kozosync/bump.sh 0.2.0                   # or set the version explicitly
+node test/run.js                  # unit tests, no dependencies
+node test/integration-library.js  # runs the matcher against your real library
+./build.sh                        # produces dist/kozosync-<version>.xpi + updates.json
+./bump.sh                         # patch bump + a new CHANGELOG section
+./bump.sh 0.2.0                   # or set the version explicitly
 ```
 
 Releases are versioned per change, however small — see [`CHANGELOG.md`](CHANGELOG.md).
@@ -278,8 +288,8 @@ the same line. That PDF is Zhang et al., [*Cypress: VLSI-Inspired PCB Placement 
 the fixtures can be read against the original.
 
 To run from source, put a file named `kozosync@aknahin` in
-`<your Zotero profile>/extensions/` containing the absolute path to the `kozosync/`
-directory, then restart Zotero.
+`<your Zotero profile>/extensions/` containing the absolute path to your clone of this
+repository, then restart Zotero.
 
 ### Contributing
 
@@ -306,4 +316,4 @@ Issues and pull requests are welcome — particularly:
 
 ## Licence
 
-[MIT](../LICENSE)
+[MIT](LICENSE)
