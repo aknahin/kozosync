@@ -1,0 +1,152 @@
+<vbox
+	id="kozosync-prefpane"
+	xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+	xmlns:html="http://www.w3.org/1999/xhtml"
+>
+	<!--
+	  Inputs backed by a plain pref carry a `preference` attribute with the FULL
+	  pref key. Zotero binds these itself: it populates them on load and writes
+	  them back on input/change. Do not add manual save handlers for them.
+
+	  There are deliberately NO inline event handlers anywhere in this file.
+	  Zotero rewires `oncommand` only, and a pane's scripts run in a sandbox that
+	  inline attributes cannot see, so every listener is attached from
+	  preferences.js instead.
+	-->
+
+	<groupbox>
+		<label><html:h2>Server</html:h2></label>
+
+		<html:label style="display:flex; align-items:center; gap:0.6em; margin:0.3em 0;">
+			<html:span style="min-width:9em;">Server URL</html:span>
+			<html:input
+				id="kozosync-server-url"
+				type="url"
+				style="flex:1;"
+				placeholder="https://app.koofr.net/dav/Koofr/"
+				preference="extensions.kozosync.serverURL"
+			/>
+		</html:label>
+
+		<html:label style="display:flex; align-items:center; gap:0.6em; margin:0.3em 0;">
+			<html:span style="min-width:9em;">Username</html:span>
+			<html:input
+				id="kozosync-username"
+				type="text"
+				style="flex:1;"
+				placeholder="you@example.com"
+				preference="extensions.kozosync.username"
+			/>
+		</html:label>
+
+		<html:label style="display:flex; align-items:center; gap:0.6em; margin:0.3em 0;">
+			<html:span style="min-width:9em;">Password</html:span>
+			<html:input id="kozosync-password" type="password" style="flex:1;"/>
+		</html:label>
+
+		<html:p style="margin:0.2em 0 0.4em 9.6em; opacity:0.7;">
+			Use a WebDAV app password, not your account password. It is stored in your
+			operating system's keychain, never in Zotero's preferences file — so it is
+			saved separately from the fields above.
+		</html:p>
+		<html:p id="kozosync-password-status" style="margin:0 0 0.8em 9.6em; opacity:0.85;"></html:p>
+
+		<html:label style="display:flex; align-items:center; gap:0.6em; margin:0.3em 0;">
+			<html:span style="min-width:9em;">Highlights folder</html:span>
+			<html:input
+				id="kozosync-remote-path"
+				type="text"
+				style="flex:1;"
+				placeholder="Kindle/Highlights/"
+				preference="extensions.kozosync.remotePath"
+			/>
+		</html:label>
+		<html:p style="margin:0.2em 0 0.8em 9.6em; opacity:0.7;">
+			Relative to the server URL above. Koofr's WebDAV URL already includes your
+			account root, so do not repeat it here.
+		</html:p>
+
+		<hbox style="margin-top:0.5em; align-items:center;">
+			<html:button id="kozosync-test-button">Test connection</html:button>
+			<html:span id="kozosync-test-result" style="margin-left:1em;"></html:span>
+		</hbox>
+	</groupbox>
+
+	<groupbox>
+		<label><html:h2>When to sync</html:h2></label>
+		<html:p style="opacity:0.7; margin-top:0;">
+			Every mode is optional. "Sync entire library" and the item right-click
+			command are always available from the Tools menu, whatever you choose here.
+		</html:p>
+
+		<html:label style="display:flex; align-items:center; gap:0.6em; cursor:pointer; margin:0.3em 0;">
+			<html:input
+				id="kozosync-on-reader-open"
+				type="checkbox"
+				preference="extensions.kozosync.syncOnReaderOpen"
+			/>
+			<html:span>Sync when I open a PDF in the reader</html:span>
+		</html:label>
+		<html:p style="margin:0 0 0.8em 2em; opacity:0.7;">
+			Runs in the background after the PDF opens. A slow or unreachable server
+			never delays opening a file.
+		</html:p>
+
+		<html:label style="display:flex; align-items:center; gap:0.6em; cursor:pointer; margin:0.3em 0;">
+			<html:input
+				id="kozosync-periodic"
+				type="checkbox"
+				preference="extensions.kozosync.syncPeriodic"
+			/>
+			<html:span>Sync the whole library periodically</html:span>
+		</html:label>
+
+		<html:label style="display:flex; align-items:center; gap:0.6em; margin:0.3em 0 0.8em 2em;">
+			<html:span>Every</html:span>
+			<!-- Bound manually: this is an integer pref, and the automatic binding
+			     would write the input's string value into it. -->
+			<html:input id="kozosync-interval" type="number" min="5" max="1440" style="width:5em;"/>
+			<html:span>minutes</html:span>
+		</html:label>
+	</groupbox>
+
+	<groupbox>
+		<label><html:h2>Merging</html:h2></label>
+
+		<html:label style="display:flex; align-items:center; gap:0.6em; cursor:pointer; margin:0.3em 0;">
+			<html:input
+				id="kozosync-adopt-existing"
+				type="checkbox"
+				preference="extensions.kozosync.adoptExisting"
+			/>
+			<html:span>Link to matching annotations that already exist in Zotero</html:span>
+		</html:label>
+		<html:p style="margin:0 0 0.8em 2em; opacity:0.7;">
+			Recommended. If you highlighted the same passage in both Zotero and
+			KOReader, this reuses the Zotero annotation instead of adding a duplicate
+			on top of it.
+		</html:p>
+
+		<html:label style="display:flex; align-items:center; gap:0.6em; cursor:pointer; margin:0.3em 0;">
+			<html:input
+				id="kozosync-tag-created"
+				type="checkbox"
+				preference="extensions.kozosync.tagCreated"
+			/>
+			<html:span>Tag annotations this plugin creates</html:span>
+		</html:label>
+		<html:p style="margin:0 0 0.4em 2em; opacity:0.7;">
+			Lets you find or bulk-remove everything KoZoSync added.
+		</html:p>
+	</groupbox>
+
+	<groupbox>
+		<label><html:h2>Direction</html:h2></label>
+		<html:p style="opacity:0.8; margin-top:0;">
+			KoZoSync currently syncs <html:strong>one way</html:strong>: KOReader into
+			Zotero. It only ever reads from your server — it never writes to it, so it
+			cannot alter or damage your sidecar files. Annotations you make in Zotero
+			stay in Zotero.
+		</html:p>
+	</groupbox>
+</vbox>

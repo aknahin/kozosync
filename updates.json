@@ -1,0 +1,17 @@
+{
+  "addons": {
+    "kozosync@aknahin": {
+      "updates": [
+        {
+          "version": "0.1.3",
+          "update_link": "https://github.com/aknahin/kozosync/releases/download/v0.1.3/kozosync-0.1.3.xpi",
+          "applications": {
+            "zotero": {
+              "strict_min_version": "7.0"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

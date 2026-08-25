@@ -1,0 +1,19 @@
+{
+  "manifest_version": 2,
+  "name": "KoZoSync",
+  "version": "0.1.3",
+  "description": "Sync KOReader highlights from a WebDAV server (Koofr, Nextcloud, ...) into Zotero as native annotations.",
+  "homepage_url": "https://github.com/aknahin/kozosync",
+  "icons": {
+    "48": "icons/kozosync.svg",
+    "96": "icons/kozosync.svg"
+  },
+  "applications": {
+    "zotero": {
+      "id": "kozosync@aknahin",
+      "update_url": "https://github.com/aknahin/kozosync/releases/latest/download/updates.json",
+      "strict_min_version": "7.0",
+      "strict_max_version": "9.99.*"
+    }
+  }
+}
